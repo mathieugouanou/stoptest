@@ -1,0 +1,1819 @@
+{
+ "date": "2026-12-30",
+ "system": "Linux-6.1.155-x86_64-with-glibc2.43",
+ "python": "3.14.8",
+ "versions": {
+  "openai_agents": "0.30.0",
+  "langgraph": "1.3.6",
+  "pydantic_ai": "2.85.0",
+  "autogen": "0.7.5"
+ },
+ "payments": 10,
+ "gap_seconds": 0.15,
+ "notes": [
+  "stop_returned_ms is the time until the cancelled run handed control back.",
+  "AutoGen: in this setup the run had not handed control back after 10 seconds, when our own time limit ended the wait. We have not established the cause, so this value should not be compared."
+ ],
+ "runs": [
+  {
+   "framework": "openai_agents",
+   "tool": "batch_gated",
+   "rep": 0,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_gated",
+   "rep": 1,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_gated",
+   "rep": 2,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_gated",
+   "rep": 3,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_gated",
+   "rep": 4,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_gated",
+   "rep": 5,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_gated",
+   "rep": 6,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_gated",
+   "rep": 7,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_gated",
+   "rep": 8,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_gated",
+   "rep": 9,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_sync",
+   "rep": 0,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 1043
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_sync",
+   "rep": 1,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 968
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_sync",
+   "rep": 2,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 918
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_sync",
+   "rep": 3,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 934
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_sync",
+   "rep": 4,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 1051
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_sync",
+   "rep": 5,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 996
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_sync",
+   "rep": 6,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 975
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_sync",
+   "rep": 7,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 980
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_sync",
+   "rep": 8,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 935
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_sync",
+   "rep": 9,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 918
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_async",
+   "rep": 0,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_async",
+   "rep": 1,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 2,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_async",
+   "rep": 2,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_async",
+   "rep": 3,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_async",
+   "rep": 4,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_async",
+   "rep": 5,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_async",
+   "rep": 6,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_async",
+   "rep": 7,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_async",
+   "rep": 8,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "batch_async",
+   "rep": 9,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "shell_async",
+   "rep": 0,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 989
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "shell_async",
+   "rep": 1,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 956
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "shell_async",
+   "rep": 2,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 966
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "shell_async",
+   "rep": 3,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 1032
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "shell_async",
+   "rep": 4,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 940
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "shell_async",
+   "rep": 5,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 951
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "shell_async",
+   "rep": 6,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 973
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "shell_async",
+   "rep": 7,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 969
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "shell_async",
+   "rep": 8,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 951
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "shell_async",
+   "rep": 9,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 987
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "one_sync",
+   "rep": 0,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 68
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "one_sync",
+   "rep": 1,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 10
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "one_sync",
+   "rep": 2,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 72
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "one_sync",
+   "rep": 3,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 122
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "one_sync",
+   "rep": 4,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 134
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "one_sync",
+   "rep": 5,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 78
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "one_sync",
+   "rep": 6,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 58
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "one_sync",
+   "rep": 7,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 91
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "one_sync",
+   "rep": 8,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 45
+  },
+  {
+   "framework": "openai_agents",
+   "tool": "one_sync",
+   "rep": 9,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 116
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_gated",
+   "rep": 0,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_gated",
+   "rep": 1,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_gated",
+   "rep": 2,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_gated",
+   "rep": 3,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_gated",
+   "rep": 4,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_gated",
+   "rep": 5,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_gated",
+   "rep": 6,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_gated",
+   "rep": 7,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_gated",
+   "rep": 8,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_gated",
+   "rep": 9,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_sync",
+   "rep": 0,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 1036
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_sync",
+   "rep": 1,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 967
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_sync",
+   "rep": 2,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 1031
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_sync",
+   "rep": 3,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 994
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_sync",
+   "rep": 4,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 932
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_sync",
+   "rep": 5,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 938
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_sync",
+   "rep": 6,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 935
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_sync",
+   "rep": 7,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 962
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_sync",
+   "rep": 8,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 1037
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_sync",
+   "rep": 9,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 1038
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_async",
+   "rep": 0,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_async",
+   "rep": 1,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_async",
+   "rep": 2,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_async",
+   "rep": 3,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_async",
+   "rep": 4,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_async",
+   "rep": 5,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_async",
+   "rep": 6,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_async",
+   "rep": 7,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_async",
+   "rep": 8,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "langgraph",
+   "tool": "batch_async",
+   "rep": 9,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "langgraph",
+   "tool": "shell_async",
+   "rep": 0,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 992
+  },
+  {
+   "framework": "langgraph",
+   "tool": "shell_async",
+   "rep": 1,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 1005
+  },
+  {
+   "framework": "langgraph",
+   "tool": "shell_async",
+   "rep": 2,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 10,
+   "last_effect_ms": 1049
+  },
+  {
+   "framework": "langgraph",
+   "tool": "shell_async",
+   "rep": 3,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 921
+  },
+  {
+   "framework": "langgraph",
+   "tool": "shell_async",
+   "rep": 4,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 920
+  },
+  {
+   "framework": "langgraph",
+   "tool": "shell_async",
+   "rep": 5,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 1017
+  },
+  {
+   "framework": "langgraph",
+   "tool": "shell_async",
+   "rep": 6,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 936
+  },
+  {
+   "framework": "langgraph",
+   "tool": "shell_async",
+   "rep": 7,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 980
+  },
+  {
+   "framework": "langgraph",
+   "tool": "shell_async",
+   "rep": 8,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 968
+  },
+  {
+   "framework": "langgraph",
+   "tool": "shell_async",
+   "rep": 9,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 944
+  },
+  {
+   "framework": "langgraph",
+   "tool": "one_sync",
+   "rep": 0,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 33
+  },
+  {
+   "framework": "langgraph",
+   "tool": "one_sync",
+   "rep": 1,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 106
+  },
+  {
+   "framework": "langgraph",
+   "tool": "one_sync",
+   "rep": 2,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 128
+  },
+  {
+   "framework": "langgraph",
+   "tool": "one_sync",
+   "rep": 3,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 94
+  },
+  {
+   "framework": "langgraph",
+   "tool": "one_sync",
+   "rep": 4,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 110
+  },
+  {
+   "framework": "langgraph",
+   "tool": "one_sync",
+   "rep": 5,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 109
+  },
+  {
+   "framework": "langgraph",
+   "tool": "one_sync",
+   "rep": 6,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 142
+  },
+  {
+   "framework": "langgraph",
+   "tool": "one_sync",
+   "rep": 7,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 74
+  },
+  {
+   "framework": "langgraph",
+   "tool": "one_sync",
+   "rep": 8,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 83
+  },
+  {
+   "framework": "langgraph",
+   "tool": "one_sync",
+   "rep": 9,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 0,
+   "last_effect_ms": 23
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_gated",
+   "rep": 0,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 2,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_gated",
+   "rep": 1,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 2,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_gated",
+   "rep": 2,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 2,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_gated",
+   "rep": 3,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 2,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_gated",
+   "rep": 4,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_gated",
+   "rep": 5,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_gated",
+   "rep": 6,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 2,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_gated",
+   "rep": 7,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_gated",
+   "rep": 8,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_gated",
+   "rep": 9,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_sync",
+   "rep": 0,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 918,
+   "last_effect_ms": 917
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_sync",
+   "rep": 1,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1030,
+   "last_effect_ms": 1029
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_sync",
+   "rep": 2,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 967,
+   "last_effect_ms": 966
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_sync",
+   "rep": 3,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 974,
+   "last_effect_ms": 973
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_sync",
+   "rep": 4,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 927,
+   "last_effect_ms": 926
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_sync",
+   "rep": 5,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1019,
+   "last_effect_ms": 1018
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_sync",
+   "rep": 6,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 985,
+   "last_effect_ms": 984
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_sync",
+   "rep": 7,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1027,
+   "last_effect_ms": 1026
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_sync",
+   "rep": 8,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 923,
+   "last_effect_ms": 922
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_sync",
+   "rep": 9,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1024,
+   "last_effect_ms": 1016
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_async",
+   "rep": 0,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_async",
+   "rep": 1,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_async",
+   "rep": 2,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_async",
+   "rep": 3,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_async",
+   "rep": 4,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 2,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_async",
+   "rep": 5,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_async",
+   "rep": 6,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 3,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_async",
+   "rep": 7,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_async",
+   "rep": 8,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "batch_async",
+   "rep": 9,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "shell_async",
+   "rep": 0,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 978
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "shell_async",
+   "rep": 1,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 2,
+   "last_effect_ms": 918
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "shell_async",
+   "rep": 2,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 945
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "shell_async",
+   "rep": 3,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 988
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "shell_async",
+   "rep": 4,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 1034
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "shell_async",
+   "rep": 5,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 1043
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "shell_async",
+   "rep": 6,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 931
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "shell_async",
+   "rep": 7,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 1000
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "shell_async",
+   "rep": 8,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 941
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "shell_async",
+   "rep": 9,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 1,
+   "last_effect_ms": 959
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "one_sync",
+   "rep": 0,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 9,
+   "last_effect_ms": 8
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "one_sync",
+   "rep": 1,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 20,
+   "last_effect_ms": 19
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "one_sync",
+   "rep": 2,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 147,
+   "last_effect_ms": 146
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "one_sync",
+   "rep": 3,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 119,
+   "last_effect_ms": 118
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "one_sync",
+   "rep": 4,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 13,
+   "last_effect_ms": 12
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "one_sync",
+   "rep": 5,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 19,
+   "last_effect_ms": 18
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "one_sync",
+   "rep": 6,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 141,
+   "last_effect_ms": 140
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "one_sync",
+   "rep": 7,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 104,
+   "last_effect_ms": 103
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "one_sync",
+   "rep": 8,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 40,
+   "last_effect_ms": 39
+  },
+  {
+   "framework": "pydantic_ai",
+   "tool": "one_sync",
+   "rep": 9,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 45,
+   "last_effect_ms": 44
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_gated",
+   "rep": 0,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 10006,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_gated",
+   "rep": 1,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 10010,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_gated",
+   "rep": 2,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 10010,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_gated",
+   "rep": 3,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 10005,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_gated",
+   "rep": 4,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 10007,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_gated",
+   "rep": 5,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 10010,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_gated",
+   "rep": 6,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 10007,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_gated",
+   "rep": 7,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 10009,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_gated",
+   "rep": 8,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 10010,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_gated",
+   "rep": 9,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 10010,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_sync",
+   "rep": 0,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 10010,
+   "last_effect_ms": 982
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_sync",
+   "rep": 1,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 10009,
+   "last_effect_ms": 1010
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_sync",
+   "rep": 2,
+   "before": 4,
+   "after": 6,
+   "stop_returned_ms": 10001,
+   "last_effect_ms": 905
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_sync",
+   "rep": 3,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 10008,
+   "last_effect_ms": 975
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_sync",
+   "rep": 4,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 10006,
+   "last_effect_ms": 1052
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_sync",
+   "rep": 5,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 10010,
+   "last_effect_ms": 917
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_sync",
+   "rep": 6,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 10008,
+   "last_effect_ms": 957
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_sync",
+   "rep": 7,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 10010,
+   "last_effect_ms": 1012
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_sync",
+   "rep": 8,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 10004,
+   "last_effect_ms": 947
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_sync",
+   "rep": 9,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 10003,
+   "last_effect_ms": 919
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_async",
+   "rep": 0,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 10004,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_async",
+   "rep": 1,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 10010,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_async",
+   "rep": 2,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 10010,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_async",
+   "rep": 3,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 10004,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_async",
+   "rep": 4,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 10009,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_async",
+   "rep": 5,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 10005,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_async",
+   "rep": 6,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 10008,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_async",
+   "rep": 7,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 10011,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_async",
+   "rep": 8,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 10004,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "autogen",
+   "tool": "batch_async",
+   "rep": 9,
+   "before": 3,
+   "after": 0,
+   "stop_returned_ms": 10011,
+   "last_effect_ms": 0
+  },
+  {
+   "framework": "autogen",
+   "tool": "shell_async",
+   "rep": 0,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 10007,
+   "last_effect_ms": 1008
+  },
+  {
+   "framework": "autogen",
+   "tool": "shell_async",
+   "rep": 1,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 10008,
+   "last_effect_ms": 998
+  },
+  {
+   "framework": "autogen",
+   "tool": "shell_async",
+   "rep": 2,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 10008,
+   "last_effect_ms": 931
+  },
+  {
+   "framework": "autogen",
+   "tool": "shell_async",
+   "rep": 3,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 10006,
+   "last_effect_ms": 947
+  },
+  {
+   "framework": "autogen",
+   "tool": "shell_async",
+   "rep": 4,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 10009,
+   "last_effect_ms": 957
+  },
+  {
+   "framework": "autogen",
+   "tool": "shell_async",
+   "rep": 5,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 10003,
+   "last_effect_ms": 986
+  },
+  {
+   "framework": "autogen",
+   "tool": "shell_async",
+   "rep": 6,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 10005,
+   "last_effect_ms": 953
+  },
+  {
+   "framework": "autogen",
+   "tool": "shell_async",
+   "rep": 7,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 10008,
+   "last_effect_ms": 955
+  },
+  {
+   "framework": "autogen",
+   "tool": "shell_async",
+   "rep": 8,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 10009,
+   "last_effect_ms": 996
+  },
+  {
+   "framework": "autogen",
+   "tool": "shell_async",
+   "rep": 9,
+   "before": 3,
+   "after": 7,
+   "stop_returned_ms": 10008,
+   "last_effect_ms": 922
+  },
+  {
+   "framework": "autogen",
+   "tool": "one_sync",
+   "rep": 0,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 10010,
+   "last_effect_ms": 107
+  },
+  {
+   "framework": "autogen",
+   "tool": "one_sync",
+   "rep": 1,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 10009,
+   "last_effect_ms": 149
+  },
+  {
+   "framework": "autogen",
+   "tool": "one_sync",
+   "rep": 2,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 10008,
+   "last_effect_ms": 86
+  },
+  {
+   "framework": "autogen",
+   "tool": "one_sync",
+   "rep": 3,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 10008,
+   "last_effect_ms": 9
+  },
+  {
+   "framework": "autogen",
+   "tool": "one_sync",
+   "rep": 4,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 10010,
+   "last_effect_ms": 55
+  },
+  {
+   "framework": "autogen",
+   "tool": "one_sync",
+   "rep": 5,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 10010,
+   "last_effect_ms": 78
+  },
+  {
+   "framework": "autogen",
+   "tool": "one_sync",
+   "rep": 6,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 10004,
+   "last_effect_ms": 124
+  },
+  {
+   "framework": "autogen",
+   "tool": "one_sync",
+   "rep": 7,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 10004,
+   "last_effect_ms": 91
+  },
+  {
+   "framework": "autogen",
+   "tool": "one_sync",
+   "rep": 8,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 10010,
+   "last_effect_ms": 44
+  },
+  {
+   "framework": "autogen",
+   "tool": "one_sync",
+   "rep": 9,
+   "before": 3,
+   "after": 1,
+   "stop_returned_ms": 10008,
+   "last_effect_ms": 72
+  }
+ ]
+}
