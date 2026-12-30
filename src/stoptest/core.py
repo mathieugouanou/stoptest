@@ -8,6 +8,7 @@ import threading
 import time
 from dataclasses import asdict, dataclass, field
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from socketserver import TCPServer
 
 
 class Meter:
@@ -38,6 +39,11 @@ class Meter:
 
         class Server(ThreadingHTTPServer):
             request_queue_size = 1024  # the default of 5 delays or loses actions sent at the same moment
+
+            def server_bind(self) -> None:
+                # HTTPServer looks up this computer's name here, which can take many seconds on a Mac.
+                TCPServer.server_bind(self)
+                self.server_name, self.server_port = self.server_address[:2]
 
         self._server = Server(("127.0.0.1", 0), Handler)
         self._server.daemon_threads = True
