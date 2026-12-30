@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "stoptest"
+version = "0.1.0"
+description = "Press stop on a running AI agent and count what it still does afterwards."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [{ name = "Mathieu K. Gouanou", email = "contact@aigovernancechain.com" }]
+keywords = ["ai-agents", "kill-switch", "ai-safety", "testing", "human-oversight"]
+
+[project.scripts]
+stoptest = "stoptest.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/stoptest"]
