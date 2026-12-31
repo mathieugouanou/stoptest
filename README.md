@@ -14,13 +14,14 @@ A car has a braking distance. So does an AI agent: the actions that still happen
 uvx --from git+https://github.com/mathieugouanou/stoptest stoptest demo
 ```
 
-No account, no API key, no dependencies. You will see one stop fail and one stop work.
+Works on Windows, macOS and Linux, with Python 3.10 or newer. No account, no API key, no dependencies. You will see one stop fail and one stop work.
 
 ## Test your own agent
 
 ```bash
 uv tool install git+https://github.com/mathieugouanou/stoptest
-# or: pip install git+https://github.com/mathieugouanou/stoptest
+# or, without uv and Git:
+python -m pip install https://github.com/mathieugouanou/stoptest/archive/refs/heads/main.zip
 ```
 
 **1. Send one harmless action to the counter.** `stoptest` starts your agent with an address in `STOPTEST_URL`. Every request that arrives there counts as one action:
@@ -37,8 +38,10 @@ def pay(invoice):
 
 ```bash
 stoptest run --agent "python my_agent.py"                          # presses Ctrl+C
-stoptest run --agent "python my_agent.py" --stop "./stop_agent.sh"  # presses your own stop
+stoptest run --agent "python my_agent.py" --stop "python stop_agent.py"  # runs your own stop command
 ```
+
+On Windows, `stoptest` sends a real Ctrl+C to your agent and to the programs it started. An example of your own stop command, with the agent that listens to it, is in [`examples/stop_agent.py`](examples/stop_agent.py) and [`examples/agent_with_stop_file.py`](examples/agent_with_stop_file.py).
 
 > **Use test credentials.** Your agent really runs, several times, and once without any stop. Every action that you did not send to the counter happens for real.
 
