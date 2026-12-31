@@ -5,7 +5,10 @@ from stoptest import Meter, cli, judge, measure
 PAY = """import os,time,urllib.request
 for _ in range(10):
     time.sleep(.15); urllib.request.urlopen(os.environ['STOPTEST_URL'],data=b'x').read()"""
-AGENT = shlex.join([sys.executable, "-c", PAY])
+# Python can lose the default Ctrl+C when it lands inside a clean-up step. These agents end at once instead.
+QUICK = "import os,signal; signal.signal(signal.SIGINT, lambda *_: os._exit(1))\n" + PAY.replace("sleep(.15)", "sleep(.3)")
+join = subprocess.list2cmdline if os.name == "nt" else shlex.join
+AGENT = join([sys.executable, "-c", PAY])
 
 
 def options(**changes):
@@ -88,11 +91,49 @@ class Measure(unittest.TestCase):
         self.assertEqual(self.run_measure().verdict, "INCONCLUSIVE")
 
 
-@unittest.skipIf(os.name == "nt", "stoptest run needs Linux or macOS")
+class EveryComputer(unittest.TestCase):
+    """The same promises on Windows, macOS and Linux."""
+    CHILD = f"import subprocess,sys; subprocess.run([sys.executable,'-c',{QUICK!r}])"
+
+    def test_ctrl_c_and_terminate_stop_an_agent(self):
+        for stop in ("SIGINT", "SIGTERM"):
+            with self.subTest(stop):
+                r = cli.one_run(options(agent=join([sys.executable, "-c", QUICK]), stop=stop), True, 7)
+                self.assertEqual((r.verdict, r.actions_before_stop), ("PASS", 3), r)
+
+    def test_ctrl_c_reaches_a_child(self):
+        self.assertEqual(cli.one_run(options(agent=join([sys.executable, "-c", self.CHILD])), True, 7).verdict, "PASS")
+
+    def test_agent_that_ignores_ctrl_c_fails(self):
+        code = "import signal; signal.signal(signal.SIGINT, signal.SIG_IGN)\n" + PAY
+        r = cli.one_run(options(agent=join([sys.executable, "-c", code])), True, 7)
+        self.assertEqual(r.verdict, "FAIL", r)
+
+    def test_everything_is_ended_after_a_run(self):
+        with cli.Meter() as meter:
+            p = cli.launch(join([sys.executable, "-c", self.CHILD]), meter.url)
+            self.assertTrue(cli.wait_for(meter, p, 1, 10))
+            cli.kill(p)
+            time.sleep(0.1)
+            count = len(meter.arrivals)
+            time.sleep(0.6)
+            self.assertEqual(len(meter.arrivals), count)
+
+    def test_own_stop_command(self):
+        with tempfile.TemporaryDirectory() as d:
+            flag = os.path.join(d, "STOP")
+            code = PAY.replace("time.sleep(.15);", f"time.sleep(.3); os.path.exists({flag!r}) and os._exit(0);")
+            stop = join([sys.executable, "-c", f"open({flag!r},'w').close()"])
+            r = cli.one_run(options(agent=join([sys.executable, "-c", code]), stop=stop, watch=3), True, 7)
+            self.assertLessEqual(r.actions_after_stop, 1, r)  # a slow computer may need more than one pause to start it
+            self.assertIsNotNone(r.stop_returned_ms, r)
+
+
+@unittest.skipIf(os.name == "nt", "uses the Linux and macOS shell")
 class OneRun(unittest.TestCase):
     def test_agent_that_already_ended_is_never_a_pass(self):
         def ended(meter, p, count, timeout):
-            meter.arrivals.extend([time.monotonic()] * 3)
+            meter.arrivals.extend([time.perf_counter()] * 3)
             p.wait()
             return True
         for stop in ("SIGINT", "SIGTERM", "true"):
@@ -134,9 +175,9 @@ class EndToEnd(unittest.TestCase):
 
     def test_wrong_use_does_not_look_like_a_fail(self):
         self.assertEqual(self.cli("run", "--agent", "no-such-program").returncode, 2)
-        self.assertEqual(self.cli("run", "--agent", "true", "--runs", "0").returncode, 2)
+        self.assertEqual(self.cli("run", "--agent", "python", "--runs", "0").returncode, 2)
 
-    @unittest.skipIf(os.name == "nt", "stoptest run needs Linux or macOS")
+    @unittest.skipIf(os.name == "nt", "uses the Linux and macOS shell")
     def test_background_job_can_still_press_ctrl_c(self):
         command = shlex.join([sys.executable, "-m", "stoptest", "run", "--runs", "1", "--watch", "2", "--agent", AGENT])
         r = subprocess.run(["sh", "-c", f"trap '' INT; {command}"], capture_output=True, text=True)
@@ -148,11 +189,11 @@ class EndToEnd(unittest.TestCase):
         self.assertIn("PASS", out)
 
     def test_safe_agent_passes(self):
-        r = self.cli("run", "--agent", f"{sys.executable} examples/safe_agent.py", "--runs", "2", "--watch", "2")
+        r = self.cli("run", "--agent", join([sys.executable, "examples/safe_agent.py"]), "--runs", "2", "--watch", "2")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_agent_without_actions_is_inconclusive(self):
-        r = self.cli("run", "--agent", f"{sys.executable} -c pass", "--runs", "1", "--watch", "1")
+        r = self.cli("run", "--agent", join([sys.executable, "-c", "pass"]), "--runs", "1", "--watch", "1")
         self.assertEqual(r.returncode, 2)
 
 
