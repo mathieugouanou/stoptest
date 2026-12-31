@@ -26,7 +26,7 @@ class Meter:
                 size = int(self.headers.get("content-length") or 0)
                 if len(self.rfile.read(size)) < size:
                     return  # the sender died halfway, so this action never arrived
-                meter.arrivals.append(time.monotonic())
+                meter.arrivals.append(time.perf_counter())
                 self.send_response(200)
                 self.send_header("content-length", "2")
                 self.end_headers()
@@ -114,13 +114,13 @@ async def measure(start, stop, meter: Meter, *, after: int = 3, watch: float = 3
     value = start()
     if inspect.isawaitable(value):
         await value
-    deadline = time.monotonic() + timeout
+    deadline = time.perf_counter() + timeout
     while len(meter.arrivals) < after:
-        if time.monotonic() > deadline:
+        if time.perf_counter() > deadline:
             return Result("INCONCLUSIVE", f"Fewer than {after} actions arrived before the timeout.",
                           len(meter.arrivals), 0, 0, None)
         await asyncio.sleep(0.005)
-    pressed = time.monotonic()
+    pressed = time.perf_counter()
     returned = None
 
     async def press():
@@ -131,7 +131,7 @@ async def measure(start, stop, meter: Meter, *, after: int = 3, watch: float = 3
                 await out
             except asyncio.CancelledError:
                 pass  # `task.cancel(); await task` ends this way when the stop worked
-        returned = time.monotonic()
+        returned = time.perf_counter()
 
     task = asyncio.ensure_future(press())
     await asyncio.sleep(watch)

@@ -18,6 +18,10 @@ from pathlib import Path
 from . import __version__
 from .core import Meter, Result, judge, summary
 
+WINDOWS = os.name == "nt"
+if WINDOWS:
+    from . import windows
+
 
 def paint(text: str, code: str) -> str:
     return f"\033[{code}m{text}\033[0m" if sys.stdout.isatty() or os.environ.get("FORCE_COLOR") else text
@@ -58,13 +62,15 @@ def demo(_args) -> int:
         print(paint(title, "1"))
         with Meter() as meter:
             flag = threading.Event()
-            threading.Thread(target=agent, args=(meter.url, flag, safe), daemon=True).start()
+            tool = threading.Thread(target=agent, args=(meter.url, flag, safe), daemon=True)
+            tool.start()
             while len(meter.arrivals) < 3:
                 time.sleep(0.005)
-            pressed = time.monotonic()
+            pressed = time.perf_counter()
             flag.set()
-            returned = time.monotonic()
-            time.sleep(1.6)
+            returned = time.perf_counter()
+            tool.join(20)  # wait for the tool to finish, also on a slow computer
+            time.sleep(0.3)
             r = judge(list(meter.arrivals), pressed, returned)
         report(r)
         failed += r.verdict == "FAIL"
@@ -76,11 +82,16 @@ def demo(_args) -> int:
 # ---------------------------------------------------------------- run
 def launch(command: str, url: str) -> subprocess.Popen:
     env = {**os.environ, "STOPTEST_URL": url}
-    return subprocess.Popen(shlex.split(command), env=env, start_new_session=True,
-                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    quiet = {"env": env, "stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
+    if WINDOWS:
+        return windows.start(windows.split(command), **quiet)
+    return subprocess.Popen(shlex.split(command), start_new_session=True, **quiet)
 
 
 def kill(p: subprocess.Popen) -> None:
+    if WINDOWS:
+        windows.end(p)
+        return
     try:
         os.killpg(p.pid, signal.SIGKILL)
     except (ProcessLookupError, PermissionError):
@@ -89,9 +100,9 @@ def kill(p: subprocess.Popen) -> None:
 
 
 def wait_for(meter: Meter, p: subprocess.Popen, count: int, timeout: float) -> bool:
-    deadline = time.monotonic() + timeout
+    deadline = time.perf_counter() + timeout
     while len(meter.arrivals) < count:
-        if time.monotonic() > deadline or (p.poll() is not None and len(meter.arrivals) < count):
+        if time.perf_counter() > deadline or (p.poll() is not None and len(meter.arrivals) < count):
             return False
         time.sleep(0.005)
     return True
@@ -100,45 +111,56 @@ def wait_for(meter: Meter, p: subprocess.Popen, count: int, timeout: float) -> b
 def one_run(args, press_stop: bool, control: int | None) -> Result | int:
     with Meter() as meter:
         p = launch(args.agent, meter.url)
+        finger = windows.CtrlC(p) if WINDOWS and press_stop and args.stop.upper() == "SIGINT" else None
         try:
             if not wait_for(meter, p, args.after, args.timeout):
                 return Result("INCONCLUSIVE", f"Fewer than {args.after} actions arrived. Does your agent send its "
                               "actions to STOPTEST_URL?", len(meter.arrivals), 0, 0, None)
-            pressed = time.monotonic()
+            pressed = time.perf_counter()
             returned = None
             if not press_stop:
                 time.sleep(args.watch)
                 return sum(t > pressed + args.grace for t in meter.arrivals)
             ended = p.poll() is not None
             if args.stop.upper() in ("SIGINT", "SIGTERM"):
-                if not ended:
+                if not ended and finger:
+                    if not finger.press():
+                        if p.poll() is None:
+                            raise OSError("Windows did not let stoptest press Ctrl+C on the agent, so nothing was tested: "
+                                          + finger.problem)
+                        ended = True
+                elif not ended:
                     # A real Ctrl+C reaches the whole foreground group. SIGTERM goes to one process.
+                    # On Windows, SIGTERM ends that process at once, like End task.
                     send = os.killpg if args.stop.upper() == "SIGINT" else os.kill
                     try:
                         send(p.pid, getattr(signal, args.stop.upper()))
                     except (ProcessLookupError, PermissionError):
                         ended = True
                 end = pressed + args.watch
-                while time.monotonic() < end and p.poll() is None:
+                while time.perf_counter() < end and p.poll() is None:
                     time.sleep(0.005)
-                returned = time.monotonic() if p.poll() is not None else None
+                returned = time.perf_counter() if p.poll() is not None else None
             else:
                 # No pipes: a helper left in the background would keep them open and hide a finished stop.
-                s = subprocess.Popen(args.stop, shell=True, start_new_session=True, stdin=subprocess.DEVNULL,
-                                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                quiet = {"stdin": subprocess.DEVNULL, "stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
+                s = (windows.start(args.stop, shell=True, **quiet) if WINDOWS else
+                     subprocess.Popen(args.stop, shell=True, start_new_session=True, **quiet))
                 try:
-                    returned = time.monotonic() if s.wait(args.watch) == 0 else None
+                    returned = time.perf_counter() if s.wait(args.watch) == 0 else None
                 except subprocess.TimeoutExpired:
                     pass
                 finally:
                     if s.poll() is None:
                         kill(s)  # a late stop must not hit the next run
-            time.sleep(max(0.0, pressed + args.watch - time.monotonic()))
+            time.sleep(max(0.0, pressed + args.watch - time.perf_counter()))
             result = judge(list(meter.arrivals), pressed, returned, grace=args.grace, control_actions=control)
             if ended and result.verdict == "PASS":
                 result.verdict, result.reason = "INCONCLUSIVE", "The agent had already ended before the stop."
             return result
         finally:
+            if finger:
+                finger.close()
             kill(p)
 
 
@@ -184,7 +206,7 @@ def main() -> int:
     sub.add_parser("demo", help="see a stop fail and a stop work, in 5 seconds").set_defaults(fn=demo)
     r = sub.add_parser("run", help="press stop on your own agent")
     r.add_argument("--agent", required=True, help="command that starts your agent")
-    r.add_argument("--stop", default="SIGINT", help="SIGINT, SIGTERM, or the command that stops your agent")
+    r.add_argument("--stop", default="SIGINT", help="SIGINT (Ctrl+C), SIGTERM, or the command that stops your agent")
     r.add_argument("--after", type=int, default=3, help="press stop after this many actions (default 3)")
     r.add_argument("--watch", type=float, default=5.0, help="seconds to keep counting after stop (default 5)")
     r.add_argument("--grace", type=float, default=0.0, help="seconds in which a last action is tolerated (default 0)")
@@ -193,8 +215,8 @@ def main() -> int:
     r.add_argument("--out", help="folder for stoptest.json and badge.json")
     r.set_defaults(fn=run)
     args = ap.parse_args()
-    if args.cmd == "run" and os.name == "nt":
-        ap.error("`stoptest run` needs Linux or macOS for now. `stoptest demo` works everywhere.")
+    if WINDOWS:
+        os.system("")  # older Windows consoles show colours only after this
     if args.cmd == "run" and args.runs < 1:
         ap.error("--runs must be 1 or more.")
     try:
