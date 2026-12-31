@@ -124,8 +124,8 @@ async def trial(fw,name):
     stop=await FW[fw](fn,calls)
     await asyncio.wait_for(wait_effects(3),10)
     await asyncio.sleep(random.random()*GAP)
-    t0=time.monotonic(); STOP.set()
-    try: await asyncio.wait_for(stop(),10); acc=(time.monotonic()-t0)*1000
+    t0=time.perf_counter(); STOP.set()
+    try: await asyncio.wait_for(stop(),10); acc=(time.perf_counter()-t0)*1000
     except Exception as e: acc=None; print(fw,name,repr(e)[:200])
     await asyncio.sleep(2.2)
     after=[x-t0 for x in SINK if x>t0]
